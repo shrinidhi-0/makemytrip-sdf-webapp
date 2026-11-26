@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Booking & Payment History (FR-04)</h2>
+{% if bookings %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Booking & PNR</th>
+        <th>Transport Details</th>
+        <th>Travel Date</th>
+        <th>Insurance</th>
+        <th>Total Paid</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td><strong>{{ b.booking_id }}</strong><br><small>PNR: {{ b.confirmation_ref }}</small></td>
+        <td><span class="badge">{{ b.transport_type }}</span> {{ b.operator }}<br><small>{{ b.from_city }} &rarr; {{ b.to_city }} ({{ b.passengers }} pax)</small></td>
+        <td>{{ b.travel_date }}</td>
+        <td>{{ b.insurance_code or 'None' }}</td>
+        <td><strong>Rs. {{ '%.2f'|format(b.total_amount) }}</strong><br><small>{{ b.payment_method }} ({{ b.transaction_ref }})</small></td>
+        <td>
+          {% if b.booking_status == 'Booking Confirmed' %}
+            <span class="badge badge-success">{{ b.booking_status }}</span>
+          {% else %}
+            <span class="badge badge-danger">{{ b.booking_status }}</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if b.booking_status == 'Booking Confirmed' %}
+            <form method="post" action="{{ url_for('cancel_booking', booking_id=b.booking_id) }}">
+              <button type="submit" class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;">Cancel</button>
+            </form>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div class="card" style="margin-top:14px;">No bookings found yet. <a href="{{ url_for('search') }}">Search transport options</a> to book your first trip.</div>
+{% endif %}
+{% endblock %}

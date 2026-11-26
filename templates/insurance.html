@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Travel Insurance Policies & Emergency Claims (FR-06)</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>Active Travel Insurance Policies</h3>
+    {% if policies %}
+      <table class="data-table">
+        <thead>
+          <tr><th>Policy ID</th><th>Booking</th><th>Plan</th><th>Coverage</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for p in policies %}
+          <tr>
+            <td><strong>{{ p.policy_id }}</strong></td>
+            <td>{{ p.booking_id }}</td>
+            <td>{{ p.plan_name }}</td>
+            <td>{{ p.coverage_amount }}</td>
+            <td><span class="badge badge-success">{{ p.policy_status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color:#667085; margin-top:10px;">No active policies yet. Select a travel insurance plan during booking checkout.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Submit Emergency Insurance Claim</h3>
+    {% if policies %}
+      <form method="post" style="margin-top:10px;">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>Select Policy</label>
+          <select name="policy_id">
+            {% for p in policies %}
+              <option value="{{ p.policy_id }}">{{ p.policy_id }} ({{ p.plan_name }} - {{ p.booking_id }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>Emergency Category</label>
+          <select name="emergency_type">
+            <option value="Medical Emergency">Medical Emergency</option>
+            <option value="Trip Delay / Cancellation">Trip Delay / Cancellation</option>
+            <option value="Baggage Loss">Baggage Loss</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Incident Description</label>
+          <textarea name="emergency_details" rows="3" placeholder="Describe emergency incident and reference details..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Claim Request</button>
+      </form>
+    {% else %}
+      <p style="color:#667085; margin-top:10px;">An active travel insurance policy is required before raising an emergency claim.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px;">
+  <h3>Submitted Insurance Claims</h3>
+  {% if claims %}
+    <table class="data-table">
+      <thead>
+        <tr><th>Claim ID</th><th>Policy ID</th><th>Emergency Type</th><th>Details</th><th>Status</th><th>Submitted At</th></tr>
+      </thead>
+      <tbody>
+        {% for c in claims %}
+        <tr>
+          <td><strong>{{ c.claim_id }}</strong></td>
+          <td>{{ c.policy_id }}</td>
+          <td>{{ c.emergency_type }}</td>
+          <td>{{ c.emergency_details }}</td>
+          <td><span class="badge badge-warning">{{ c.claim_status }}</span></td>
+          <td>{{ c.submitted_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="color:#667085; margin-top:8px;">No claims submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

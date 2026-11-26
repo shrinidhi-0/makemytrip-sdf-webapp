@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:440px; margin: 24px auto;">
+  <h2>Verify Authentication OTP</h2>
+  <p style="color:#475467; font-size:0.9rem; margin:8px 0;">
+    A 6-digit verification code was issued for <strong>{{ pending.contact }}</strong> ({{ pending.provider }}).
+  </p>
+  <div class="flash flash-info" style="margin:12px 0;">
+    Demo Verification OTP: <strong>{{ pending.otp }}</strong>
+  </div>
+  <form method="post">
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>Enter 6-Digit OTP</label>
+      <input type="text" name="otp" maxlength="6" placeholder="Enter 6-digit OTP" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;">Verify & Access Dashboard</button>
+  </form>
+</div>
+{% endblock %}

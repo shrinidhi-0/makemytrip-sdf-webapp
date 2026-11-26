@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MakeMyTrip | Travel, Transport & Insurance{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">make<span>my</span>trip</a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Dashboard</a>
+      <a href="{{ url_for('search') }}">Search Transport</a>
+      {% if user %}
+        <a href="{{ url_for('bookings') }}">Booking History</a>
+        <a href="{{ url_for('insurance') }}">Travel Insurance & Claims</a>
+        <a href="{{ url_for('profile') }}">Profile & KYC ({{ user['kyc_status'] }})</a>
+        <a class="btn btn-outline" href="{{ url_for('logout') }}">Logout ({{ user['full_name'] }})</a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Login / Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% block hero %}{% endblock %}
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    MakeMyTrip Travel & Transport Portal &bull; CSC203B Software Development Fundamentals &bull; Shrinidhi S K (25ETMC412018)
+  </footer>
+</body>
+</html>

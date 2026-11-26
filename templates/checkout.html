@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:680px; margin: 16px auto;">
+  <h2>Booking Review, Travel Insurance & Online Payment (FR-05 & FR-06)</h2>
+  <div style="background:#f8fafc; border:1px solid #e4e7ec; border-radius:8px; padding:14px; margin:14px 0;">
+    <span class="badge">{{ option.transport_type }}</span>
+    <strong style="margin-left:8px;">{{ option.operator }}</strong> ({{ option.class_type }})<br>
+    Route: <strong>{{ option.from_city }} &rarr; {{ option.to_city }}</strong> &bull;
+    Departure: <strong>{{ option.departure }}</strong> &bull;
+    Base Fare: <strong>Rs. {{ '%.2f'|format(option.fare) }} / traveller</strong>
+  </div>
+
+  <form method="post">
+    <div class="form-grid" style="margin-bottom:14px;">
+      <div class="form-group">
+        <label>Travel Date</label>
+        <input type="date" name="travel_date" value="{{ travel_date }}" required>
+      </div>
+      <div class="form-group">
+        <label>Number of Travellers</label>
+        <input type="number" name="passengers" min="1" max="6" value="1" required>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>Optional Travel Insurance Plan (FR-06)</label>
+      <select name="insurance_code">
+        <option value="NONE">No Travel Insurance (Rs. 0)</option>
+        {% for p in insurance_plans %}
+          <option value="{{ p.policy_code }}">{{ p.plan_name }} — Rs. {{ p.premium }}/person (Cover: {{ p.coverage_amount }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:14px;">
+      <div class="form-group">
+        <label>Promo Code (MMTFIRST or FLY200)</label>
+        <input type="text" name="promo_code" placeholder="Optional promo code">
+      </div>
+      <div class="form-group">
+        <label>Online Payment Method (FR-05)</label>
+        <select name="payment_method">
+          <option value="UPI (GPay / PhonePe)">UPI (GPay / PhonePe)</option>
+          <option value="Credit / Debit Card">Credit / Debit Card</option>
+          <option value="Net Banking">Net Banking</option>
+          <option value="MakeMyTrip Wallet">MakeMyTrip Wallet</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label>Gateway Simulation Mode</label>
+      <select name="simulate_outcome">
+        <option value="SUCCESS">Simulate Successful Encrypted Payment</option>
+        <option value="FAIL">Simulate Payment Failure / Cancellation</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width:100%;">Confirm & Pay Now</button>
+  </form>
+</div>
+{% endblock %}

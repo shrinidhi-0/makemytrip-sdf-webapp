@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="margin-bottom:18px;">
+  <h2 style="margin-bottom:12px;">Transport Discovery & Filtering (FR-03)</h2>
+  <form method="get" class="form-grid">
+    <div class="form-group">
+      <label>From City</label>
+      <select name="from_city">
+        <option value="">Any Origin</option>
+        {% for c in cities %}
+          <option value="{{ c }}" {% if from_city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>To City</label>
+      <select name="to_city">
+        <option value="">Any Destination</option>
+        {% for c in cities %}
+          <option value="{{ c }}" {% if to_city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mode</label>
+      <select name="transport_type">
+        {% for mode in ['All', 'Flight', 'Train', 'Bus', 'Car', 'Cruise'] %}
+          <option value="{{ mode }}" {% if transport_type == mode %}selected{% endif %}>{{ mode }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Max Fare (Rs.)</label>
+      <input type="number" name="max_fare" value="{{ max_fare }}" placeholder="e.g., 4000">
+    </div>
+    <div class="form-group">
+      <label>Travel Date</label>
+      <input type="date" name="travel_date" value="{{ travel_date }}">
+    </div>
+    <div class="form-group">
+      <button type="submit" class="btn btn-primary" style="width:100%;">Apply Filters</button>
+    </div>
+  </form>
+</div>
+
+{% if options %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Mode</th>
+        <th>Operator & Class</th>
+        <th>Route</th>
+        <th>Schedule</th>
+        <th>Availability</th>
+        <th>Fare</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for opt in options %}
+      <tr>
+        <td><span class="badge">{{ opt.transport_type }}</span></td>
+        <td><strong>{{ opt.operator }}</strong><br><small style="color:#667085;">{{ opt.class_type }}</small></td>
+        <td>{{ opt.from_city }} &rarr; {{ opt.to_city }}</td>
+        <td>{{ opt.departure }} - {{ opt.arrival }}<br><small style="color:#667085;">Duration: {{ opt.duration }}</small></td>
+        <td>
+          {% if opt.seats_available > 0 %}
+            <span class="badge badge-success">{{ opt.seats_available }} seats</span>
+          {% else %}
+            <span class="badge badge-danger">Sold Out</span>
+          {% endif %}
+        </td>
+        <td><strong>Rs. {{ '%.2f'|format(opt.fare) }}</strong></td>
+        <td>
+          {% if opt.seats_available > 0 %}
+            <a class="btn btn-primary" href="{{ url_for('book_option', option_id=opt.option_id, travel_date=travel_date) }}">Select & Book</a>
+          {% else %}
+            <button class="btn" disabled>Unavailable</button>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div class="card">No transport options matched your search criteria. Try clearing filters or changing cities.</div>
+{% endif %}
+{% endblock %}

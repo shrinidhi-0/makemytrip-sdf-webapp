@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero">
+  <h1>Book Flights, Trains, Buses, Cabs & Cruises</h1>
+  <p>Unified destination discovery, live fares, encrypted payments, and emergency travel insurance.</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="search-widget">
+  <form action="{{ url_for('search') }}" method="get" class="form-grid">
+    <div class="form-group">
+      <label>From City</label>
+      <select name="from_city">
+        <option value="">All Origins</option>
+        {% for c in cities %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>To Destination</label>
+      <select name="to_city">
+        <option value="">All Destinations</option>
+        {% for c in cities %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Transport Mode</label>
+      <select name="transport_type">
+        <option value="All">All Modes (Car, Train, Flight, Cruise, Bus)</option>
+        <option value="Flight">Flight</option>
+        <option value="Train">Train</option>
+        <option value="Bus">Bus</option>
+        <option value="Car">Car</option>
+        <option value="Cruise">Cruise</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Travel Date</label>
+      <input type="date" name="travel_date" value="2026-12-05">
+    </div>
+    <div class="form-group">
+      <button type="submit" class="btn btn-primary" style="width:100%;">Search Transport</button>
+    </div>
+  </form>
+</div>
+
+<div style="margin-top: 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+  <h2>Explore Travel Destinations</h2>
+  <form action="{{ url_for('index') }}" method="get" style="display:flex; gap:8px;">
+    <input type="text" name="q" value="{{ query }}" placeholder="Filter destination city..." style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px;">
+    <button type="submit" class="btn btn-outline">Filter</button>
+  </form>
+</div>
+
+<div class="card-grid">
+  {% for d in destinations %}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge">{{ d.from_city }} &rarr; {{ d.to_city }}</span>
+        <strong>&#9733; {{ d.rating }}</strong>
+      </div>
+      <h3 style="margin: 10px 0 6px 0;">{{ d.to_city }} Getaway</h3>
+      <p style="color:#475467; font-size:0.9rem; margin-bottom:12px;">{{ d.tagline }}</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e4e7ec; padding-top:12px;">
+        <div>
+          <span style="font-size:0.8rem; color:#667085;">Starting from</span><br>
+          <strong style="font-size:1.15rem; color:#0a2540;">Rs. {{ d.starting_fare }}</strong>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('search', from_city=d.from_city, to_city=d.to_city) }}">View Options</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
